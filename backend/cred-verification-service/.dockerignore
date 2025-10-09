@@ -1,0 +1,9 @@
+node_modules
+dist
+Dockerfile
+.dockerignore
+.env
+npm-debug.log
+**/__tests__/
+**/*.test.ts
+**/*.spec.ts
