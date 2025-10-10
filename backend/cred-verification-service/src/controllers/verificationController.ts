@@ -7,7 +7,7 @@ export const verificationHandler = async (req: Request, res: Response) => {
         const result = await verifyCredential(id);
         res.json(result);
     } catch (err: any) {
-        throw new Error(err.Error);
+        res.status(500).json({ error: err.message })
     }
 
 }

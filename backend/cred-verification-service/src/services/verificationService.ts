@@ -4,7 +4,7 @@ export const verifyCredential = async (id: string) => {
     try {
         const record = await prisma.credential.findUnique({ where: { id }});
         if (!record) {
-            return { valid: false, message: 'Credential not found'}
+            return { valid: false, message: 'Credential not Issued!'}
         }
         return {
             valid: true,
@@ -12,6 +12,6 @@ export const verifyCredential = async (id: string) => {
             timestamp: record.issuedAt
         }
     } catch(err: any) {
-        throw new Error('Something wrong with DB!!');
+        throw new Error("Unable to connect to Database");
     }
 }
